@@ -619,6 +619,8 @@ def _load_runtime_environment() -> None:
         "ANTHROPIC_MODEL",
         "CURRENCY_RATES_FILE",
         "REPORTING_CURRENCY",
+        "BOOTSTRAP_ADMIN_USERNAME",
+        "BOOTSTRAP_ADMIN_PASSWORD_HASH",
     ):
         if os.getenv(key):
             continue
@@ -628,6 +630,19 @@ def _load_runtime_environment() -> None:
             value = None
         if value is not None and str(value).strip():
             os.environ[key] = str(value).strip()
+
+
+def _bootstrap_admin_user(repository: AppRepository) -> None:
+    """Seed the configured cloud administrator when the database is recreated."""
+    username = os.getenv("BOOTSTRAP_ADMIN_USERNAME", "").strip()
+    password_hash = os.getenv("BOOTSTRAP_ADMIN_PASSWORD_HASH", "").strip()
+    if not username or not password_hash:
+        return
+    try:
+        repository.ensure_bootstrap_admin_user(username, password_hash)
+    except PersistenceError:
+        # Invalid optional bootstrap settings must not block normal registration/login.
+        return
 
 
 def _render_auth_forms(repository: AppRepository) -> None:
@@ -673,7 +688,9 @@ def _render_auth_forms(repository: AppRepository) -> None:
 
 
 st.title("📊 商品经营数据分析")
+_load_runtime_environment()
 repository = AppRepository()
+_bootstrap_admin_user(repository)
 
 if "auth_user_id" not in st.session_state:
     st.caption("请先登录或注册。每个用户只能访问自己的数据集、会话和 Agent 运行记录。")

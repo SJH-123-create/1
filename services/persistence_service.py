@@ -282,6 +282,54 @@ class AppRepository:
             "created_at": created_at,
         }
 
+    def ensure_bootstrap_admin_user(
+        self, username: str, password_hash: str
+    ) -> dict[str, Any]:
+        """Create a cloud administrator without storing plaintext credentials."""
+        cleaned = username.strip()
+        if len(cleaned) < 3 or len(cleaned) > 32 or any(ch.isspace() for ch in cleaned):
+            raise PersistenceError("管理员用户名需为 3—32 个字符且不能包含空白")
+        encoded = password_hash.strip()
+        parts = encoded.split("$", 3)
+        try:
+            algorithm, iterations_text, salt_hex, digest_hex = parts
+            iterations = int(iterations_text)
+            bytes.fromhex(salt_hex)
+            bytes.fromhex(digest_hex)
+        except (ValueError, TypeError) as exc:
+            raise PersistenceError("管理员密码哈希格式无效") from exc
+        if algorithm != "pbkdf2_sha256" or iterations <= 0:
+            raise PersistenceError("管理员密码哈希格式无效")
+
+        with self._connect() as connection:
+            existing = connection.execute(
+                "SELECT id, username, role FROM users WHERE username = ? COLLATE NOCASE",
+                (cleaned,),
+            ).fetchone()
+            if existing is None:
+                created_at = _utc_now()
+                cursor = connection.execute(
+                    "INSERT INTO users(username, password_hash, role, created_at) VALUES (?, ?, 'admin', ?)",
+                    (cleaned, encoded, created_at),
+                )
+                user_id = int(cursor.lastrowid)
+            else:
+                user_id = int(existing["id"])
+                connection.execute(
+                    "UPDATE users SET role = 'admin' WHERE id = ?",
+                    (user_id,),
+                )
+            row = connection.execute(
+                "SELECT id, username, role, created_at FROM users WHERE id = ?",
+                (user_id,),
+            ).fetchone()
+        return {
+            "id": int(row["id"]),
+            "username": row["username"],
+            "role": row["role"],
+            "created_at": row["created_at"],
+        }
+
     def authenticate_user(self, username: str, password: str) -> dict[str, Any] | None:
         with self._connect() as connection:
             row = connection.execute(
