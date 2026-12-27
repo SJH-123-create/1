@@ -717,7 +717,12 @@ uploaded_dataset = None
 auto_switch_upload_dataset = None
 with st.sidebar:
     st.header("账户")
-    st.write(f"已登录：**{user['username']}**")
+    display_name = (
+        f"{user['username']}（管理员账号）"
+        if user.get("role") == "admin"
+        else user["username"]
+    )
+    st.write(f"已登录：**{display_name}**")
     if st.button("退出登录", key="logout_button", width="stretch"):
         for key in ("auth_user_id", "auth_username", "active_session_id"):
             st.session_state.pop(key, None)
