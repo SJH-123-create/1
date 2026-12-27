@@ -1,0 +1,68 @@
+{
+  "generated_at_utc": "2026-12-25T17:09:28.319094+00:00",
+  "knowledge_file": "B:\\ecommerce-ai-agent\\knowledge_base\\product_background\\knowledge_documents.jsonl",
+  "document_count": 68,
+  "document_counts_by_product": {
+    "山茶油 500ml": 5,
+    "山茶油 1L": 5,
+    "茶油洗发水": 4,
+    "茶油护发素": 4,
+    "茶油手工皂": 4,
+    "山茶油（品类）": 4,
+    "茶油洗护品类": 1,
+    "茶油系列": 6,
+    "农夫山泉 饮用天然水 550ml": 5,
+    "东鹏特饮 维生素功能饮料 250ml": 5,
+    "东鹏补水啦 电解质饮料 555ml": 5,
+    "健安适 葛根红参植物饮料 50mL": 5,
+    "汤臣倍健 金装蛋白粉 450g": 5,
+    "汤臣倍健 钙维生素E蛋白粉 520g": 5,
+    "汤臣倍健 磷虾油鱼油植物甾醇酯软胶囊 136.8g": 5
+  },
+  "document_counts_by_type": {
+    "商品基础知识": 12,
+    "商品卖点与消费场景": 12,
+    "运营策略": 17,
+    "商品FAQ": 15,
+    "市场趋势": 12
+  },
+  "source_counts": {
+    "Hu et al. (2025), The Extraction Technologies, Nutritional Compositions, and Health Benefits of Camellia oleifera Seed Oil—A Review, Journal of Oleo Science": 5,
+    "项目知识库编辑整理（运营建议，非外部事实来源）": 11,
+    "A review of advanced techniques for detecting the authenticity and adulteration of camellia oil (2023), Journal of the American Oil Chemists' Society": 3,
+    "Quan et al. (2022), Applications of Chinese Camellia oleifera and its By-Products: A Review, Frontiers in Chemistry": 3,
+    "Marsh et al. (2024), Penetration of oils into hair, International Journal of Cosmetic Science": 4,
+    "User Trust in E-Commerce through Product List Pages, Detail Pages, Reviews, and Security Features (2024)": 3,
+    "Agricultural Products’ Bundled Pricing Based on Consumers’ Organic Preferences (2023), Sustainability": 3,
+    "Kanlayavattanakul et al. (2024), Plant-derived saponins and their prospective for cosmetic and personal care products, Botanical Studies": 2,
+    "Life cycle assessment of Camellia oleifera seed oil production in China for forestry sustainability and food security (2025), Resources Environment and Sustainability": 1,
+    "A critical review of the bioactive ingredients and biological functions of Camellia oleifera oil (2024), Current Research in Food Science": 1,
+    "Recent advances in Camellia oleifera Abel: nutritional constituents, biofunctional properties, and potential industrial applications (2020), Journal of Functional Foods": 1,
+    "The Influence of Discount Framing towards Brand Reputation and Brand Image on Purchase Intention and Actual Behaviour in e-commerce (2019), Procedia Computer Science": 1,
+    "Predicting online product sales via online reviews, sentiments, and promotion strategies (2016), International Journal of Operations & Production Management": 1,
+    "The Effect of Electronic Word of Mouth on Sales: A Meta-Analytic Review (2016), Journal of Marketing Research": 1,
+    "农夫山泉官网：饮用天然水产品目录（官方页面数据更新于2025-02-26）": 3,
+    "World Health Organization (WHO), Healthy diet fact sheet": 1,
+    "东鹏饮料官网：旗下产品": 6,
+    "European Food Safety Authority (EFSA), Caffeine topic and Scientific Opinion on the safety of caffeine (2015)": 1,
+    "World Health Organization (WHO), Guideline: Sugars intake for adults and children (2015)": 1,
+    "汤臣倍健官网：健安适葛根红参植物饮料产品页": 4,
+    "汤臣倍健官网：金装蛋白粉（450g）产品页": 3,
+    "FAO, Dietary protein quality evaluation in human nutrition (2013)": 2,
+    "汤臣倍健官网：钙维生素E蛋白粉（520g）产品页": 3,
+    "汤臣倍健官网：磷虾油鱼油植物甾醇酯软胶囊产品页": 4
+  },
+  "retrieved_dates": [
+    "2026-12-25",
+    "2026-12-26"
+  ],
+  "retrieved_date": "2026-12-26",
+  "verification_statuses": [
+    "editorial_recommendation",
+    "insufficient_evidence",
+    "pending_product_verification",
+    "research_supported_recommendation",
+    "verified_public_source"
+  ],
+  "scope": "Product background, industry context, market trends and e-commerce operations knowledge; no UCI transaction data."
+}
