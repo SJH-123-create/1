@@ -306,23 +306,26 @@ class AppRepository:
                 "SELECT id, username, role FROM users WHERE username = ? COLLATE NOCASE",
                 (cleaned,),
             ).fetchone()
-            if existing is None:
-                created_at = _utc_now()
-                cursor = connection.execute(
-                    "INSERT INTO users(username, password_hash, role, created_at) VALUES (?, ?, 'admin', ?)",
-                    (cleaned, encoded, created_at),
-                )
-                user_id = int(cursor.lastrowid)
-            else:
-                user_id = int(existing["id"])
+            created_at = _utc_now()
+            connection.execute(
+                "INSERT OR IGNORE INTO users(username, password_hash, role, created_at) VALUES (?, ?, 'admin', ?)",
+                (cleaned, encoded, created_at),
+            )
+            row = connection.execute(
+                "SELECT id, username, role, created_at FROM users WHERE username = ? COLLATE NOCASE",
+                (cleaned,),
+            ).fetchone()
+            if row is None:
+                raise PersistenceError("管理员账号初始化失败")
+            if row["role"] != "admin":
                 connection.execute(
                     "UPDATE users SET role = 'admin' WHERE id = ?",
-                    (user_id,),
+                    (int(row["id"]),),
                 )
-            row = connection.execute(
-                "SELECT id, username, role, created_at FROM users WHERE id = ?",
-                (user_id,),
-            ).fetchone()
+                row = connection.execute(
+                    "SELECT id, username, role, created_at FROM users WHERE id = ?",
+                    (int(row["id"]),),
+                ).fetchone()
         return {
             "id": int(row["id"]),
             "username": row["username"],
