@@ -2,7 +2,7 @@
 
 当前版本包含**商品经营数据分析**、**AI 商品经营分析**、**商品背景知识库**和本地 Chroma 检索接口。UCI Online Retail II 仅作为离线历史数据分析与开发测试数据保留，不再用于商品向量库。应用使用 Streamlit，经营指标全部由 Python 端计算；AI 区域通过 Anthropic 官方 Python SDK 调用 VongCloud 的 Anthropic 兼容接口。当前已实现 CSV/XLSX 上传、可选单币种与显式汇率跨币种折算、混合币种安全拒绝、常见中英文字段别名识别与手动映射、空行/重复行清洗、单 Agent 有限工具调用循环、自主任务规划、工具结果缓存复用与必要的并行执行、调用预算与终止保护、分析目标提示、自主结构的经营分析回答、统一内容质量约束、跨问题会话记忆、流式回答、经营分析报告 PDF 下载、Agent 运行/工具轨迹持久化、本地脱敏轮转日志、数据集注册与切换、本地用户认证、管理员知识版本治理和数据隔离；商品知识检索包含域外/缺失字段守卫、metadata 过滤和可解释重排，Agent 可结合当前数据集销售事实与商品背景知识生成可追溯回答。
 
-> **数据声明**：`data/sample_sales.csv` 和 `data/sample_new_products_sales.csv` 都是人工构造的模拟销售数据，不代表宜信科创、任何真实企业、商品或经营结果。`sample_sales.csv` 使用 `data_source` 行标记；新商品测试 CSV 为严格十字段 Schema，使用 `MOCK-*` 商品编号并在同名说明文档中声明模拟属性。
+> **数据声明**：`data/sample_sales.csv` 和 `data/sample_new_products_sales.csv` 都是人工构造的模拟销售数据，不代表任何真实企业、商品或经营结果。`sample_sales.csv` 使用 `data_source` 行标记；新商品测试 CSV 为严格十字段 Schema，使用 `MOCK-*` 商品编号并在同名说明文档中声明模拟属性。
 
 ## 当前功能
 
